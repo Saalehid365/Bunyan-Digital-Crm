@@ -3,7 +3,7 @@
 // nothing goes through Google Forms any more. Keep the section/question order and
 // wording identical to the original; only the delivery mechanism changed.
 
-export type OnboardingFieldType = "short" | "paragraph" | "single" | "multi" | "date";
+export type OnboardingFieldType = "short" | "paragraph" | "single" | "multi" | "date" | "file";
 
 export type OnboardingField = {
   key: string;
@@ -52,6 +52,12 @@ export const ONBOARDING_SECTIONS: OnboardingSection[] = [
         required: true,
         options: ["Yes – I'll send it", "No – I need one (quoted separately)", "In progress"],
       },
+      {
+        key: "logoFile",
+        label: "Do you have your logo as an SVG, AI or PDF file? Upload it. If it's an image or AI-made, say so.",
+        type: "file",
+        required: false,
+      },
       { key: "brandColours", label: "Your brand colours (hex codes if you know them, e.g. #1A3C34)", type: "short", required: false },
       {
         key: "brandWords",
@@ -62,6 +68,19 @@ export const ONBOARDING_SECTIONS: OnboardingSection[] = [
         options: ["Natural", "Luxury", "Minimal", "Bold", "Playful", "Calm", "Modern", "Traditional", "Feminine", "Earthy"],
       },
       { key: "inspirationSites", label: "Share 2–3 websites you like the look of, and what you like about them", type: "paragraph", required: true },
+      {
+        key: "referenceSiteUsage",
+        label: "For your draft or reference sites, should we: copy the layout / use only the content / use them only as inspiration?",
+        type: "single",
+        required: false,
+        options: ["Copy the layout", "Use only the content", "Use them only as inspiration"],
+      },
+      {
+        key: "draftUploads",
+        label: "Upload any drafts or mock-ups as a PDF or screenshots. Links that need a login can't be opened.",
+        type: "file",
+        required: false,
+      },
       { key: "dontWant", label: "Anything you do NOT want on your store? (colours, styles, images)", type: "paragraph", required: false },
     ],
   },
@@ -76,6 +95,12 @@ export const ONBOARDING_SECTIONS: OnboardingSection[] = [
         options: ["1–10", "11–25", "More than 25"],
       },
       { key: "collections", label: "How should your products be grouped into collections? (e.g. Skincare, Gift sets, Bestsellers)", type: "paragraph", required: true },
+      {
+        key: "launchVsComingSoon",
+        label: "Which products are ready for launch, and which are coming soon? How should coming-soon products appear?",
+        type: "paragraph",
+        required: false,
+      },
       { key: "productOptions", label: "Do any products come in options? (size, colour, scent)", type: "single", required: true, options: ["Yes", "No", "Some"] },
       {
         key: "productDetailsFormat",
@@ -107,6 +132,12 @@ export const ONBOARDING_SECTIONS: OnboardingSection[] = [
         options: ["Email", "WhatsApp", "Phone", "Business address", "Contact form only"],
       },
       { key: "faq", label: "List 3–5 questions customers often ask you, with your answers (for the FAQ page)", type: "paragraph", required: false },
+      {
+        key: "writtenContentUpload",
+        label: "Upload any written content you already have (PDF or Word) with the form.",
+        type: "file",
+        required: false,
+      },
       { key: "popupOffer", label: "Would you like an email sign-up pop-up, and what offer should it give? (e.g. 10% off first order)", type: "short", required: false },
     ],
   },
@@ -139,6 +170,12 @@ export const ONBOARDING_SECTIONS: OnboardingSection[] = [
         options: ["No – I need to buy one", "Not sure"],
       },
       { key: "launchDate", label: "Do you have a target launch date?", type: "date", required: false },
+      {
+        key: "otherBusinesses",
+        label: "Do you have other businesses or websites you'd like help with? This is a good chance to win more work.",
+        type: "paragraph",
+        required: false,
+      },
       { key: "anythingElse", label: "Anything else we should know before we start?", type: "paragraph", required: false },
     ],
   },

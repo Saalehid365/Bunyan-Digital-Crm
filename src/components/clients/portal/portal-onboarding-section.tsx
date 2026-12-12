@@ -48,7 +48,23 @@ export function PortalOnboardingSection({
               {rows.map(({ field, value }) => (
                 <div key={field.key}>
                   <p className="text-xs font-medium text-muted-foreground">{field.label}</p>
-                  <p className="mt-0.5 text-sm text-foreground">{Array.isArray(value) ? value.join(", ") : value}</p>
+                  {field.type === "file" && Array.isArray(value) ? (
+                    <div className="mt-0.5 flex flex-wrap gap-2">
+                      {value.map((url, i) => (
+                        <a
+                          key={url}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-md border border-border bg-muted px-2 py-1 text-sm text-primary hover:underline"
+                        >
+                          {decodeURIComponent(url.split("/").pop() ?? `File ${i + 1}`)}
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-0.5 text-sm text-foreground">{Array.isArray(value) ? value.join(", ") : value}</p>
+                  )}
                 </div>
               ))}
             </CardContent>

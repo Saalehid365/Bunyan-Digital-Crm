@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,12 +9,41 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { FileUploadField } from "@/components/upload/file-upload-field";
 import { ONBOARDING_SECTIONS, type OnboardingField } from "@/lib/onboarding-form";
 import type { OnboardingAnswers } from "@/lib/onboarding";
 import { saveOnboardingSection } from "@/server/actions/portal-actions";
 
 type ActionState = { error?: string; ok?: boolean; answers?: OnboardingAnswers; submitted?: boolean };
 const initial: ActionState = {};
+
+function FileFieldControl({ field, value }: { field: OnboardingField; value: string | string[] | undefined }) {
+  const [files, setFiles] = useState<string[]>(() => (Array.isArray(value) ? value : []));
+  return (
+    <div className="space-y-2">
+      {files.map((url, i) => (
+        <div key={url} className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted px-2.5 py-1.5 text-sm">
+          <a href={url} target="_blank" rel="noopener noreferrer" className="truncate text-foreground hover:text-primary">
+            {decodeURIComponent(url.split("/").pop() ?? `File ${i + 1}`)}
+          </a>
+          <input type="hidden" name={field.key} value={url} />
+          <button
+            type="button"
+            onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
+            className="shrink-0 text-muted-foreground hover:text-destructive"
+            aria-label="Remove file"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      ))}
+      <FileUploadField
+        label={files.length > 0 ? "Add another file" : "Upload a file"}
+        onUploaded={(f) => setFiles((prev) => [...prev, f.url])}
+      />
+    </div>
+  );
+}
 
 function FieldControl({ field, value }: { field: OnboardingField; value: string | string[] | undefined }) {
   switch (field.type) {
@@ -67,6 +96,8 @@ function FieldControl({ field, value }: { field: OnboardingField; value: string 
         </div>
       );
     }
+    case "file":
+      return <FileFieldControl field={field} value={value} />;
   }
 }
 

@@ -10,7 +10,7 @@ export function readSectionAnswers(formData: FormData, sectionIndex: number): On
   const section = ONBOARDING_SECTIONS[sectionIndex];
   const answers: OnboardingAnswers = {};
   for (const field of section.fields) {
-    if (field.type === "multi") {
+    if (field.type === "multi" || field.type === "file") {
       const values = formData.getAll(field.key).map(String).filter(Boolean);
       if (field.otherOption) {
         const otherText = String(formData.get(`${field.key}__other`) ?? "").trim();

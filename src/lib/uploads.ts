@@ -9,6 +9,9 @@ export const ALLOWED_UPLOAD_TYPES = [
   "image/gif",
   "image/svg+xml",
   "application/pdf",
+  // Adobe Illustrator (.ai) — browsers report these inconsistently, so both are allowed.
+  "application/postscript",
+  "application/illustrator",
   "application/msword",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/vnd.ms-excel",
